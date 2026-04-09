@@ -1,0 +1,180 @@
+.dialog-btn {
+  padding: 14px 32px;
+  margin:0 4px;
+  font-size: 1rem;
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:active { opacity: 0.8; }
+}
+
+/* ダイアログオーバーレイ */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* ダイアログ */
+.dialog {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  max-width: 90%;
+  width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: dialogSlideIn 0.3s ease;
+  z-index: 1001;
+}
+
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ダイアログヘッダー */
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #1a1a2e;
+  }
+}
+
+/* ダイアログ閉じるボタン */
+.dialog-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f5f5f5;
+    color: #333;
+  }
+
+  &:active {
+    background: #efefef;
+  }
+}
+
+/* ダイアログボディ */
+.dialog-body {
+  padding: 20px;
+
+  p {
+    margin: 0 0 16px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: #0077ff;
+      box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.1);
+    }
+  }
+
+  form {
+    margin: 0;
+  }
+}
+
+/* ダイアログフッター */
+.dialog-footer {
+  display: flex;
+  gap: 12px;
+  padding: 0 20px 20px;
+  justify-content: flex-end;
+}
+
+.dialog-btn-cancel,
+.dialog-btn-confirm {
+  flex: 1;
+  max-width: 150px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.dialog-btn-cancel {
+  background: #f0f0f0;
+  color: #333;
+
+  &:hover {
+    background: #e0e0e0;
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.dialog-btn-confirm {
+  background: #0077ff;
+  color: #fff;
+
+  &:hover {
+    background: #0056cc;
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
+
+  &.dialog-btn-danger {
+    background: #f44336;
+
+    &:hover {
+      background: #d32f2f;
+    }
+  }
+}

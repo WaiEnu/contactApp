@@ -1,0 +1,35 @@
+/* styles.css or app.component.css */
+button,input,input[type="file"],select,textarea ,textarea::placeholder {
+  font-family: inherit;
+}
+
+.app-container {
+  font-family: sans-serif;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ファイル情報ヘッダー */
+.file-header {
+  background: #1a1a2e;
+  color: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+
+  h2 { margin: 0 0 12px; font-size: 1rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th    { text-align: left; opacity: 0.7; padding: 4px 8px 4px 0; width: 40%; }
+  td    { word-break: break-all; }
+}
+
+/* ボタン */
+.action-area {
+  text-align: center;
+
+  div{
+    margin: 8px 0;
+  }
+}

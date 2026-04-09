@@ -1,0 +1,164 @@
+<div class="app-container">
+
+  <header class="file-header">
+    <h2>アプリケーション</h2>
+  </header>
+
+  <!-- タブナビゲーション -->
+  <div class="tabs">
+    <button 
+      [class.active]="activeTab === 'contacts'"
+      (click)="switchTab('contacts')"
+      class="tab-btn">
+      連絡先選択
+    </button>
+    <button 
+      [class.active]="activeTab === 'calendar'"
+      (click)="switchTab('calendar')"
+      class="tab-btn">
+      予定
+    </button>
+  </div>
+
+  <!-- タブコンテンツ -->
+  @if (activeTab === 'contacts') {
+    <section class="tab-content">
+      <h3>連絡先選択</h3>
+      <div class="contact-form">
+        <div class="search-bar">
+          <input type="text" placeholder="連絡先を検索..." />
+          <input type="button" value="検索" class="search-btn" />
+        </div>
+        <div class="calendar-actions">
+          <button class="action-btn" (click)="dialogContacts('save')">+ 追加</button>
+          <button
+            class="action-btn"
+            (click)="dialogContacts('delete')"
+            [disabled]="selectedContactId === null || selectedContactId === undefined || selectedContactId.length === 0"
+          >- 削除</button>
+        </div>
+        <div class="contact-list">
+          @for(contact of contactLists; track contact.id) {
+            <div 
+              class="contact-item" 
+              [class.selected]="selectedContactId === contact.id"
+              (click)="selectContact(contact.id??null)"
+              (touchend)="selectContact(contact.id??null)"
+              style="cursor: pointer;"
+            >
+              <input 
+                type="checkbox" 
+                class="contact-delete"
+                [checked]="selectedContactId === contact.id"
+                disabled
+              />
+              <div class="contact-info">
+                <span class="contact-name">
+                  {{ contact.familyName }} {{ contact.firstName }}
+                </span>
+                <span class="contact-phone">
+                  {{ contact.phoneNumbers?.[0]?.value || '電話番号なし' }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+    @if(activeContactDialog === 'save') {
+      <div class="dialog-overlay" (click)="closeAllDialogs()">
+        <div class="dialog" (click)="$event.stopPropagation()">
+          <div class="dialog-header">
+            <h3>連絡先を追加</h3>
+            <button class="dialog-close" (click)="closeAllDialogs()">✕</button>
+          </div>
+          <div class="dialog-body">
+            <form>
+              <input type="text" name="firstName" placeholder="名前" [(ngModel)]="newContact.firstName" />
+              <input type="text" name="familyName" placeholder="姓" [(ngModel)]="newContact.familyName" />
+              <input type="text" name="phoneNumbers" placeholder="電話番号" [(ngModel)]="newContact.phoneNumbers" />
+              <div class="dialog-footer">
+                <button type="button" class="dialog-btn-cancel" (click)="closeAllDialogs()">キャンセル</button>
+                <button type="submit" class="dialog-btn-confirm" (click)="saveContact()">保存</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    }
+    @else if(activeContactDialog === 'delete') {
+      <div class="dialog-overlay" (click)="closeAllDialogs()">
+        <div class="dialog" (click)="$event.stopPropagation()">
+          <div class="dialog-header">
+            <h3>連絡先を削除</h3>
+            <button class="dialog-close" (click)="closeAllDialogs()">✕</button>
+          </div>
+          <div class="dialog-body">
+            <p>本当にこの連絡先を削除しますか？</p>
+            <div class="dialog-footer">
+              <button class="dialog-btn-cancel" (click)="closeAllDialogs()">キャンセル</button>
+              <button class="dialog-btn-confirm dialog-btn-danger" (click)="deleteContact()">削除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  }
+  @else if (activeTab === 'calendar') {
+    <section class="tab-content">
+      <h3>カレンダー管理</h3>
+      <div class="calendar-actions">
+        <button class="action-btn" (click)="dialogCalendar('save')">+ 追加</button>
+        <button
+          class="action-btn"
+          (click)="dialogCalendar('delete')"
+          [disabled]="selectedCalendarId === null
+                  || selectedCalendarId === undefined
+                  || selectedCalendarId.length === 0"
+        >- 削除</button>
+      </div>
+      <div class="calendar-list">
+        <!-- カレンダーリストはここに表示されます -->
+      </div>
+    </section>
+    @if(activeCalendarDialog === 'save') {
+      <div class="dialog-overlay" (click)="closeAllDialogs()">
+        <div class="dialog" (click)="$event.stopPropagation()">
+          <div class="dialog-header">
+            <h3>予定を追加</h3>
+            <button class="dialog-close" (click)="closeAllDialogs()">✕</button>
+          </div>
+          <div class="dialog-body">
+            <form>
+              <input type="text" name="title" placeholder="タイトル" />
+              <input type="date" name="date" />
+              <input type="text" name="description" placeholder="説明" />
+              <div class="dialog-footer">
+                <button type="button" class="dialog-btn-cancel" (click)="closeAllDialogs()">キャンセル</button>
+                <button type="submit" class="dialog-btn-confirm" (click)="saveCalendar()">保存</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    }
+    @else if(activeCalendarDialog === 'delete') {
+      <div class="dialog-overlay" (click)="closeAllDialogs()">
+        <div class="dialog" (click)="$event.stopPropagation()">
+          <div class="dialog-header">
+            <h3>予定を削除</h3>
+            <button class="dialog-close" (click)="closeAllDialogs()">✕</button>
+          </div>
+          <div class="dialog-body">
+            <p>本当にこの予定を削除しますか？</p>
+            <div class="dialog-footer">
+              <button class="dialog-btn-cancel" (click)="closeAllDialogs()">キャンセル</button>
+              <button class="dialog-btn-confirm dialog-btn-danger" (click)="deleteCalendar()">削除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  }
+
+</div>
